@@ -50,9 +50,9 @@ export const CLIENT_REVIEWS: ClientReviewItem[] = [
   },
   {
     id: "no-rules-management-team",
-    company: "No Rules",
-    reviewerTitle: "Management Team",
-    category: "Videography & Video Content Editing",
+    company: "NO RULES",
+    reviewerTitle: "Management Team · Clothing Brand",
+    category: "Clothing Brand · Video Production",
     scopeLabel: "Role",
     scopeValue: "Videographer · Video Content Editor",
     logoUrl: "/client-logos/no-rules.jpg",
