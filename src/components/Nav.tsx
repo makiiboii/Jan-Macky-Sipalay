@@ -68,14 +68,14 @@ export function Nav() {
         )}
       >
         <nav aria-label="Main" className="flex h-16 items-center justify-between px-5 md:h-20 md:px-10">
-          <Link href="/" onClick={() => setOpen(false)} className="font-display text-2xl tracking-wide">
+          <Link href="/" onClick={() => setOpen(false)} className="whitespace-nowrap font-display text-2xl tracking-wide">
             {site.shortName}
           </Link>
 
-          <ul className="hidden items-center gap-5 lg:gap-8 md:flex">
+          <ul className="hidden items-center gap-6 xl:gap-8 lg:flex">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} onClick={(event) => navigate(link, event)} className="whitespace-nowrap text-xs tracking-[0.16em] text-smoke transition-colors hover:text-bone lg:text-sm lg:tracking-[0.18em]">
+                <Link href={link.href} onClick={(event) => navigate(link, event)} className="whitespace-nowrap text-xs tracking-[0.16em] text-smoke transition-colors hover:text-bone xl:text-sm xl:tracking-[0.18em]">
                   {link.label}
                 </Link>
               </li>
@@ -84,7 +84,7 @@ export function Nav() {
 
           <button
             type="button"
-            className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden"
+            className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -97,7 +97,7 @@ export function Nav() {
       </header>
 
       {open && (
-        <div id="mobile-menu" className="site-mobile-menu animate-fade-in fixed inset-0 z-40 flex flex-col justify-center px-6 overflow-y-auto md:hidden">
+        <div id="mobile-menu" className="site-mobile-menu animate-fade-in fixed inset-0 z-40 flex flex-col justify-center px-6 overflow-y-auto lg:hidden">
           <ul className="my-auto space-y-2.5 sm:space-y-4 py-8">
             {links.map((link) => (
               <li key={link.href}>
