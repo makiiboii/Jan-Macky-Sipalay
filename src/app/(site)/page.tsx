@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { ClientReviews } from "@/components/ClientReviews";
 import { Contact } from "@/components/Contact";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Hero } from "@/components/Hero";
@@ -65,6 +66,8 @@ export default async function HomePage() {
           <Portfolio projects={projects} photographySeed={photographySeed} />
         )}
       </section>
+
+      <ClientReviews />
 
       <About />
 
