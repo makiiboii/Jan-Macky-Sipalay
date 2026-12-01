@@ -9,6 +9,7 @@ export interface ClientReviewItem {
   company: string;
   reviewerTitle: string;
   category: string;
+  specialties: string[];
   scopeLabel: string;
   scopeValue: string;
   logoUrl: string;
@@ -21,7 +22,12 @@ export const CLIENT_REVIEWS: ClientReviewItem[] = [
     id: "maison-cosmetics-marketing-team",
     company: "Maison Cosmetics",
     reviewerTitle: "Marketing Team",
-    category: "Video Editing & Creative Production",
+    category: "E-commerce & Advertising",
+    specialties: [
+      "E-commerce Video Advertising",
+      "Performance Creative",
+      "AI-Assisted Video Production",
+    ],
     scopeLabel: "Markets",
     scopeValue: "US & DACH Campaigns",
     logoUrl: "/client-logos/maison-cosmetics.webp",
@@ -37,7 +43,13 @@ export const CLIENT_REVIEWS: ClientReviewItem[] = [
     id: "mrc-films-creative-director",
     company: "MRC Films",
     reviewerTitle: "Creative Director",
-    category: "Cinematography, Editing & Color Grading",
+    category: "Film Production & Post-Production",
+    specialties: [
+      "Short Film Production",
+      "Corporate Event Coverage",
+      "Cinematography",
+      "Video Editing & Color Grading",
+    ],
     scopeLabel: "Role",
     scopeValue: "Cinematographer · Editor · Colorist",
     logoUrl: "/client-logos/mrc-films.jpg",
@@ -52,7 +64,12 @@ export const CLIENT_REVIEWS: ClientReviewItem[] = [
     id: "no-rules-management-team",
     company: "NO RULES",
     reviewerTitle: "Management Team · Clothing Brand",
-    category: "Fashion Videography · Brand Content · Social Media Video Editing",
+    category: "Fashion & Brand Content",
+    specialties: [
+      "Fashion Videography",
+      "Brand Content",
+      "Social Media Video Editing",
+    ],
     scopeLabel: "Role",
     scopeValue: "Videographer · Video Content Editor",
     logoUrl: "/client-logos/no-rules.jpg",
@@ -103,7 +120,7 @@ export function ClientReviews() {
                 />
 
                 <div className="relative">
-                  {/* Top Header: Logo + Brand + Category Pill */}
+                  {/* Top Header: Logo + Brand + Short Category Pill */}
                   <div className="border-b border-line pb-4">
                     <div className="flex items-center gap-3.5">
                       <div
@@ -140,7 +157,7 @@ export function ClientReviews() {
                     </div>
 
                     <div className="mt-3">
-                      <span className="inline-block border border-white/15 bg-white/[0.03] px-2 py-0.5 text-[8.5px] uppercase tracking-[0.14em] text-smoke sm:text-[9.5px]">
+                      <span className="inline-block border border-white/20 bg-white/[0.04] px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-bone/90 sm:text-[10px]">
                         {review.category}
                       </span>
                     </div>
@@ -163,26 +180,39 @@ export function ClientReviews() {
                   </div>
                 </div>
 
-                {/* Footer Attribution & Scope */}
-                <footer className="relative mt-6 flex flex-wrap items-end justify-between gap-2 border-t border-line pt-4">
-                  <div>
-                    <p className="font-display text-sm tracking-wide text-bone">
-                      &mdash; {review.reviewerTitle}
-                    </p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-smoke">
-                      {review.company}
-                    </p>
+                {/* Specialties & Footer Attribution */}
+                <div className="relative mt-6 space-y-4">
+                  <div className="flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+                    {review.specialties.map((specialty) => (
+                      <span
+                        key={specialty}
+                        className="border border-white/10 bg-white/[0.02] px-2 py-0.5 text-[9px] tracking-[0.06em] text-smoke"
+                      >
+                        {specialty}
+                      </span>
+                    ))}
                   </div>
 
-                  <div className="text-right">
-                    <p className="text-[8.5px] uppercase tracking-[0.14em] text-muted">
-                      {review.scopeLabel}
-                    </p>
-                    <p className="mt-0.5 text-[10.5px] text-smoke">
-                      {review.scopeValue}
-                    </p>
-                  </div>
-                </footer>
+                  <footer className="flex flex-wrap items-end justify-between gap-2 border-t border-line pt-4">
+                    <div>
+                      <p className="font-display text-sm tracking-wide text-bone">
+                        &mdash; {review.reviewerTitle.split(" · ")[0]}
+                      </p>
+                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-smoke">
+                        {review.company}
+                      </p>
+                    </div>
+
+                    <div className="text-right">
+                      <p className="text-[8.5px] uppercase tracking-[0.14em] text-muted">
+                        {review.scopeLabel}
+                      </p>
+                      <p className="mt-0.5 text-[10.5px] text-smoke">
+                        {review.scopeValue}
+                      </p>
+                    </div>
+                  </footer>
+                </div>
               </article>
             </Reveal>
           ))}
