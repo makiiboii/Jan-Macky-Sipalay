@@ -87,11 +87,11 @@ export function ClientReviews() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="scroll-mt-16 border-t border-line px-5 py-12 sm:px-6 sm:py-16 md:px-10 md:py-24"
+      className="scroll-mt-16 border-t border-line px-5 py-10 sm:px-6 sm:py-14 md:px-10 md:py-16"
     >
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-2.5 border-b border-line pb-4 sm:mb-10 sm:pb-6">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-line pb-3.5 sm:mb-7 sm:pb-4">
             <div>
               <p className="mb-1 text-[9px] uppercase tracking-[0.18em] text-smoke sm:text-xs">
                 05 / Client Feedback • {String(CLIENT_REVIEWS.length).padStart(2, "0")} Partner Endorsements
@@ -110,33 +110,28 @@ export function ClientReviews() {
           </div>
         </Reveal>
 
-        {/* Horizontal swipeable compact deck on mobile/tablet; 3-column grid on desktop */}
-        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:pb-0">
+        {/* Compact horizontal swipeable deck on mobile/tablet; tight 3-column grid on desktop */}
+        <div className="no-scrollbar flex items-start snap-x snap-mandatory gap-3.5 overflow-x-auto pb-1 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-4 lg:overflow-visible lg:pb-0">
           {CLIENT_REVIEWS.map((review, index) => (
             <Reveal
               key={review.id}
               delay={index * 70}
               className="w-[82vw] max-w-[320px] shrink-0 snap-start sm:w-[340px] lg:w-auto lg:max-w-none"
             >
-              <article className="relative flex h-full flex-col justify-between overflow-hidden border border-white/12 bg-gradient-to-br from-white/[0.03] via-[#080808] to-[#050505] p-4 sm:p-6">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-white/[0.025] blur-3xl"
-                />
-
+              <article className="relative flex flex-col justify-between overflow-hidden border border-white/12 bg-gradient-to-br from-white/[0.03] via-[#080808] to-[#050505] p-3.5 sm:p-5 lg:h-full">
                 <div className="relative">
-                  {/* Top Header: Logo + Brand + Short Category Pill */}
-                  <div className="border-b border-line pb-3.5 sm:pb-4">
+                  {/* Compact Header: Logo + Brand + Category Pill */}
+                  <div className="border-b border-line pb-3">
                     <div className="flex items-center gap-3">
                       <div
                         className={cn(
                           "flex shrink-0 items-center justify-center overflow-hidden",
                           review.logoStyle === "landscape" &&
-                            "h-10 w-[3.75rem] border border-white/15 bg-[#121212] sm:h-14 sm:w-20",
+                            "h-10 w-[3.5rem] border border-white/15 bg-[#121212] sm:h-12 sm:w-16",
                           review.logoStyle === "square" &&
-                            "h-10 w-10 border border-white/15 bg-black sm:h-14 sm:w-14",
+                            "h-10 w-10 border border-white/15 bg-black sm:h-12 sm:w-12",
                           review.logoStyle === "transparent" &&
-                            "h-10 w-auto sm:h-14",
+                            "h-10 w-auto sm:h-12",
                         )}
                       >
                         <img
@@ -145,14 +140,14 @@ export function ClientReviews() {
                           loading="lazy"
                           className={cn(
                             review.logoStyle === "transparent"
-                              ? "h-full w-auto max-w-[88px] object-contain sm:max-w-[100px]"
+                              ? "h-full w-auto max-w-[82px] object-contain sm:max-w-[92px]"
                               : "h-full w-full object-cover",
                           )}
                         />
                       </div>
 
                       <div className="min-w-0">
-                        <p className="font-display truncate text-sm leading-tight text-bone sm:text-lg">
+                        <p className="font-display truncate text-sm leading-tight text-bone sm:text-base">
                           {review.company}
                         </p>
                         <p className="mt-0.5 truncate text-[9px] uppercase tracking-[0.12em] text-smoke sm:text-[10px]">
@@ -161,58 +156,53 @@ export function ClientReviews() {
                       </div>
                     </div>
 
-                    <div className="mt-2.5 sm:mt-3">
-                      <span className="inline-block border border-white/20 bg-white/[0.04] px-2 py-0.5 text-[8.5px] font-medium uppercase tracking-[0.12em] text-bone/90 sm:px-2.5 sm:text-[10px]">
+                    <div className="mt-2">
+                      <span className="inline-block border border-white/20 bg-white/[0.04] px-2 py-0.5 text-[8.5px] font-medium uppercase tracking-[0.12em] text-bone/90 sm:text-[9.5px]">
                         {review.category}
                       </span>
                     </div>
                   </div>
 
-                  {/* Editorial Quote */}
-                  <div className="mt-3.5 sm:mt-5">
-                    <div
-                      aria-hidden="true"
-                      className="font-display mb-1 text-2xl leading-none text-white/20 sm:mb-1.5 sm:text-3xl"
-                    >
-                      &ldquo;
-                    </div>
-
-                    <blockquote className="space-y-2.5 text-[11.5px] leading-relaxed text-bone/90 sm:space-y-3 sm:text-[13.5px] sm:leading-[1.7]">
-                      {review.paragraphs.map((paragraph, pIdx) => (
-                        <p key={pIdx}>{paragraph}</p>
-                      ))}
-                    </blockquote>
-                  </div>
+                  {/* Tight Editorial Quote */}
+                  <blockquote className="mt-3 space-y-2 text-[11.5px] leading-[1.58] text-bone/90 sm:mt-3.5 sm:text-[13px] sm:leading-[1.62]">
+                    {review.paragraphs.map((paragraph, pIdx) => (
+                      <p key={pIdx}>
+                        {pIdx === 0 && "\u201C"}
+                        {paragraph}
+                        {pIdx === review.paragraphs.length - 1 && "\u201D"}
+                      </p>
+                    ))}
+                  </blockquote>
                 </div>
 
-                {/* Specialties & Footer Attribution */}
-                <div className="relative mt-4 space-y-3 sm:mt-6 sm:space-y-4">
-                  <div className="flex flex-wrap gap-1 border-t border-white/10 pt-3 sm:gap-1.5 sm:pt-4">
+                {/* Compact Specialties & Footer Attribution */}
+                <div className="relative mt-3.5 space-y-2.5 sm:mt-4">
+                  <div className="flex flex-wrap gap-1 border-t border-white/10 pt-2.5">
                     {review.specialties.map((specialty) => (
                       <span
                         key={specialty}
-                        className="border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-[8.5px] tracking-[0.04em] text-smoke sm:px-2 sm:text-[9px]"
+                        className="border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-[8.5px] tracking-[0.04em] text-smoke sm:text-[9px]"
                       >
                         {specialty}
                       </span>
                     ))}
                   </div>
 
-                  <footer className="flex flex-wrap items-end justify-between gap-2 border-t border-line pt-3 sm:pt-4">
+                  <footer className="flex flex-wrap items-end justify-between gap-2 border-t border-line pt-2.5">
                     <div>
                       <p className="font-display text-xs tracking-wide text-bone sm:text-sm">
                         &mdash; {review.reviewerTitle.split(" · ")[0]}
                       </p>
-                      <p className="mt-0.5 text-[9px] uppercase tracking-[0.14em] text-smoke sm:text-[10px]">
+                      <p className="text-[9px] uppercase tracking-[0.14em] text-smoke sm:text-[10px]">
                         {review.company}
                       </p>
                     </div>
 
                     <div className="text-right">
-                      <p className="text-[8px] uppercase tracking-[0.12em] text-muted sm:text-[8.5px]">
+                      <p className="text-[8px] uppercase tracking-[0.12em] text-muted">
                         {review.scopeLabel}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-smoke sm:text-[10.5px]">
+                      <p className="text-[10px] text-smoke">
                         {review.scopeValue}
                       </p>
                     </div>
