@@ -98,45 +98,45 @@ export function RealEstateWalkthrough({
     <section
       id="real-estate"
       aria-labelledby="real-estate-heading"
-      className="scroll-mt-16 border-t border-line px-3.5 py-10 sm:px-6 sm:py-14 md:px-10 md:py-16"
+      className="scroll-mt-16 border-t border-line px-5 py-12 sm:px-6 sm:py-14 md:px-10 md:py-16"
     >
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3.5 sm:mb-7 sm:pb-5">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-2.5 border-b border-line pb-4 sm:mb-7 sm:pb-5">
             <div>
               <p className="mb-1 text-[9px] uppercase tracking-[0.18em] text-smoke sm:text-xs">
-                02 / Architectural Cinematography • 04 Walkthrough Films
+                02 / Architectural Cinematography • 04 Films
               </p>
               <h2
                 id="real-estate-heading"
-                className="font-display text-xl leading-none sm:text-3xl md:text-4xl lg:text-5xl"
+                className="font-display text-2xl leading-none sm:text-3xl md:text-4xl lg:text-5xl"
               >
                 Real Estate Walkthroughs
               </h2>
             </div>
 
-            <p className="max-w-xs text-[10px] leading-relaxed text-smoke sm:text-right sm:text-xs">
+            <p className="max-w-xs text-[11px] leading-relaxed text-smoke sm:text-right sm:text-xs">
               4K architectural walkthrough films capturing spatial flow, finishes, and atmosphere.
             </p>
           </div>
         </Reveal>
 
-        {/* Compact 4-column desktop row (2x2 on tablet, 1-col on mobile) */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        {/* Compact 2-column grid on mobile/tablet, 4-column single row on desktop */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {REAL_ESTATE_ITEMS.map((item, index) => (
             <Reveal key={item.id} delay={index * 60}>
-              <article className="group relative flex h-full flex-col justify-between border border-white/12 bg-gradient-to-b from-white/[0.03] to-[#070707] p-2.5 sm:p-3">
+              <article className="group relative flex h-full flex-col justify-between border border-white/10 bg-gradient-to-b from-white/[0.025] to-[#070707] p-2 sm:p-3">
                 <div>
                   {/* Editorial Index + Category Top Bar */}
-                  <div className="mb-2 flex items-center justify-between gap-1 text-[7.5px] uppercase tracking-[0.1em] sm:text-[8.5px] sm:tracking-[0.12em]">
-                    <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-medium text-bone/90">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                  <div className="mb-1.5 flex items-center justify-between gap-1 text-[7px] uppercase tracking-[0.1em] sm:mb-2 sm:text-[8.5px] sm:tracking-[0.12em]">
+                    <span className="inline-flex min-w-0 items-center gap-1 truncate font-medium text-bone/90 sm:gap-1.5">
+                      <span className="h-1 w-1 shrink-0 rounded-full bg-emerald-400 sm:h-1.5 sm:w-1.5" />
                       <span className="truncate">
-                        Part {item.part} • {item.fileTag}
+                        {item.part} <span className="hidden sm:inline">• {item.fileTag}</span>
                       </span>
                     </span>
-                    <span className="shrink-0 border border-white/15 bg-black/75 px-1.5 py-0.5 text-[7px] text-smoke sm:text-[8px]">
-                      4K • {item.duration}
+                    <span className="shrink-0 border border-white/15 bg-black/75 px-1 py-0.5 text-[6.5px] text-smoke sm:px-1.5 sm:text-[8px]">
+                      {item.duration}
                     </span>
                   </div>
 
@@ -150,8 +150,8 @@ export function RealEstateWalkthrough({
 
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />
 
-                    {/* Autoplay status badge */}
-                    <div className="pointer-events-none absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 border border-white/15 bg-black/75 px-1.5 py-0.5 text-[7px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm">
+                    {/* Autoplay status badge (hidden on tiny screens to keep frame clean) */}
+                    <div className="pointer-events-none absolute bottom-1.5 left-1.5 hidden items-center gap-1 border border-white/15 bg-black/75 px-1.5 py-0.5 text-[7px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm sm:inline-flex">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span>Autoplay</span>
                     </div>
@@ -161,7 +161,7 @@ export function RealEstateWalkthrough({
                       type="button"
                       onClick={() => setActiveModalVideo(item)}
                       aria-label={`Watch ${item.title} with audio and full controls`}
-                      className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 border border-white/20 bg-black/80 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm transition-all duration-200 hover:border-bone hover:bg-bone hover:text-black"
+                      className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 border border-white/20 bg-black/80 px-1.5 py-0.5 text-[6.5px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm transition-all duration-200 hover:border-bone hover:bg-bone hover:text-black sm:px-2 sm:text-[7.5px]"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -176,29 +176,29 @@ export function RealEstateWalkthrough({
                   </div>
 
                   {/* Title & Metadata */}
-                  <div className="mt-2.5 flex items-baseline justify-between gap-2">
+                  <div className="mt-2 flex items-baseline justify-between gap-1.5 sm:mt-2.5 sm:gap-2">
                     <Link
                       href={`/projects/${item.slug}`}
                       className="min-w-0 transition-colors group-hover:text-white"
                     >
-                      <h3 className="font-display text-sm leading-snug text-bone sm:text-[15px]">
+                      <h3 className="font-display line-clamp-2 text-[11px] leading-snug text-bone sm:text-[15px]">
                         {item.title}
                       </h3>
                     </Link>
-                    <span className="shrink-0 text-[9px] tabular-nums text-smoke sm:text-[10px]">
+                    <span className="hidden shrink-0 text-[9px] tabular-nums text-smoke sm:inline sm:text-[10px]">
                       2026
                     </span>
                   </div>
                 </div>
 
                 {/* Footer Meta */}
-                <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2 text-[8.5px] sm:text-[10px]">
+                <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-1.5 text-[8px] sm:mt-2.5 sm:pt-2 sm:text-[10px]">
                   <span className="truncate text-muted">
                     {item.location}
                   </span>
                   <Link
                     href={`/projects/${item.slug}`}
-                    className="shrink-0 inline-flex items-center gap-1 text-smoke transition-colors hover:text-bone"
+                    className="shrink-0 inline-flex items-center gap-0.5 text-smoke transition-colors hover:text-bone sm:gap-1"
                   >
                     <span>View</span>
                     <span aria-hidden="true">&rarr;</span>

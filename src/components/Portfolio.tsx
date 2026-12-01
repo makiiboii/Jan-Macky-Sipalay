@@ -125,12 +125,12 @@ export function Portfolio({
 
   return (
     <div ref={top} className="scroll-mt-24">
-      {/* Controls Bar: Categories + Search + View Switcher */}
-      <div className="flex flex-col gap-6 border-b border-line pb-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Controls Bar: Categories (single scrollable row on mobile) + Search + View Switcher */}
+      <div className="flex flex-col gap-4 border-b border-line pb-4 sm:gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="group"
           aria-label="Filter by category"
-          className="flex flex-wrap gap-x-5 gap-y-1"
+          className="no-scrollbar -mx-1 flex flex-nowrap gap-x-4 overflow-x-auto px-1 sm:mx-0 sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:overflow-visible sm:px-0"
         >
           {FILTERS.map((item) => (
             <button
@@ -139,14 +139,14 @@ export function Portfolio({
               aria-pressed={filter === item}
               onClick={() => setFilter(item)}
               className={cn(
-                "group flex min-h-11 items-start gap-1.5 border-b py-2 text-xs sm:text-sm tracking-[0.16em] transition-colors",
+                "group flex min-h-10 shrink-0 items-start gap-1.5 whitespace-nowrap border-b py-2 text-[11px] tracking-[0.14em] transition-colors sm:min-h-11 sm:text-sm sm:tracking-[0.16em]",
                 filter === item ? "border-bone text-bone" : "border-transparent text-smoke hover:text-bone",
               )}
             >
               {item === "ALL" ? "ALL PROJECTS" : CATEGORY_LABELS[item].toUpperCase()}
               <span
                 className={cn(
-                  "text-[10px] tabular-nums tracking-normal transition-colors",
+                  "text-[9px] tabular-nums tracking-normal transition-colors sm:text-[10px]",
                   filter === item ? "text-bone/70" : "text-muted group-hover:text-smoke",
                 )}
               >
@@ -892,10 +892,10 @@ function Filmstrip({
               className={cn(
                 "project-focus-item shrink-0",
                 isDedicatedPortraitSection
-                  ? "w-[8.5rem] sm:w-[12rem] md:w-[15rem]"
+                  ? "w-[7.75rem] sm:w-[12rem] md:w-[15rem]"
                   : project.category === "POSTER_GRAPHICS"
-                    ? "w-[10.5rem] sm:w-[16rem] md:w-[20rem]"
-                    : "w-[13.25rem] sm:w-[20rem] md:w-[26rem]",
+                    ? "w-[9.25rem] sm:w-[16rem] md:w-[20rem]"
+                    : "w-[11.25rem] sm:w-[20rem] md:w-[26rem]",
               )}
             >
               <ProjectCard project={project} compact priority={eager && index < 2} />

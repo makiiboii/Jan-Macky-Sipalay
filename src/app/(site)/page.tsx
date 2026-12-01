@@ -46,7 +46,7 @@ export default async function HomePage() {
 
       {!unavailable && featuredList.length > 0 && <FeaturedWork projects={featuredList} />}
 
-      <section id="work" className="scroll-mt-16 border-t border-line px-3.5 py-10 sm:px-6 sm:py-16 md:px-10 md:py-28 max-w-full overflow-x-clip">
+      <section id="work" className="scroll-mt-16 border-t border-line px-5 py-12 sm:px-6 sm:py-16 md:px-10 md:py-28 max-w-full overflow-x-clip">
         <Reveal>
           <div className="mb-8 flex flex-col justify-between gap-4 border-b border-line pb-5 sm:mb-10 sm:pb-7 md:mb-14 md:flex-row md:items-end">
             <div>
