@@ -10,6 +10,7 @@ const links = [
   { label: "REAL ESTATE", href: "/#real-estate" },
   { label: "AI GENERATED", href: "/#ai-projects" },
   { label: "WORK", href: "/#work" },
+  { label: "REVIEWS", href: "/#reviews" },
   { label: "ABOUT", href: "/#about" },
   { label: "TOOLS", href: "/#tools" },
   { label: "CONTACT", href: "/#contact" },
@@ -72,10 +73,10 @@ export function Nav() {
             {site.shortName}
           </Link>
 
-          <ul className="hidden items-center gap-6 xl:gap-8 lg:flex">
+          <ul className="hidden items-center gap-4 xl:gap-7 lg:flex">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} onClick={(event) => navigate(link, event)} className="whitespace-nowrap text-xs tracking-[0.16em] text-smoke transition-colors hover:text-bone xl:text-sm xl:tracking-[0.18em]">
+                <Link href={link.href} onClick={(event) => navigate(link, event)} className="whitespace-nowrap text-[11px] tracking-[0.15em] text-smoke transition-colors hover:text-bone xl:text-xs xl:tracking-[0.17em]">
                   {link.label}
                 </Link>
               </li>
