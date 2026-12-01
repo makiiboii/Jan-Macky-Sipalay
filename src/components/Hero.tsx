@@ -72,7 +72,11 @@ export function Hero({ projects = [] }: { projects?: ProjectCardData[] }) {
         }
       }
 
-      if (project.images && project.images.length > 0) {
+      if (
+        project.category !== "PERFORMANCE_ADS" &&
+        project.images &&
+        project.images.length > 0
+      ) {
         for (const image of project.images) {
           if (!image.url || !image.url.trim()) continue;
           const src = toLightweightThumb(image.url);

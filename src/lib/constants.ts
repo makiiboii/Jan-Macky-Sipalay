@@ -1,5 +1,6 @@
 // Keep in sync with the enums in prisma/schema.prisma.
 export const CATEGORIES = [
+  "PERFORMANCE_ADS",
   "VIDEOGRAPHY",
   "VIDEO_EDITING",
   "AI_GENERATED",
@@ -11,6 +12,7 @@ export type CategoryValue = (typeof CATEGORIES)[number];
 
 /** All database enum values including legacy categories for backwards compatibility. */
 export const DB_CATEGORIES = [
+  "PERFORMANCE_ADS",
   "VIDEOGRAPHY",
   "VIDEO_EDITING",
   "AI_GENERATED",
@@ -33,11 +35,13 @@ export const ROLES = [
   "COLORIST",
   "CAMERA_OPERATOR",
   "AI_CREATIVE_PRODUCER",
+  "AI_HYBRID_EDITOR",
   "GRAPHIC_DESIGNER",
 ] as const;
 export type RoleValue = (typeof ROLES)[number];
 
 export const CATEGORY_LABELS: Record<CategoryValue, string> = {
+  PERFORMANCE_ADS: "Performance Ads",
   VIDEOGRAPHY: "Videoshoot",
   VIDEO_EDITING: "Video Editing",
   AI_GENERATED: "AI Generated Hybrid Editing",
@@ -99,6 +103,18 @@ export function normalizeCategory(value?: string | null): CategoryValue {
     return "AI_GENERATED";
   }
   if (
+    upper === "PERFORMANCE_ADS" ||
+    upper === "PERFORMANCE ADS" ||
+    upper === "PERFORMANCE-ADS" ||
+    upper === "PERFORMANCE AD" ||
+    upper === "PAID ADS" ||
+    upper === "WINNING ADS" ||
+    upper === "AD CREATIVES" ||
+    upper === "VIDEO ADS"
+  ) {
+    return "PERFORMANCE_ADS";
+  }
+  if (
     upper === "PORTRAIT" ||
     upper === "PORTRAIT VIDEO" ||
     upper === "PORTRAIT VIDEOS" ||
@@ -141,5 +157,6 @@ export const ROLE_LABELS: Record<RoleValue, string> = {
   COLORIST: "Colorist",
   CAMERA_OPERATOR: "Camera Operator",
   AI_CREATIVE_PRODUCER: "AI Creative Producer",
+  AI_HYBRID_EDITOR: "AI Hybrid Editor",
   GRAPHIC_DESIGNER: "Graphic Designer",
 };

@@ -140,7 +140,7 @@ export function AdminDashboardClient({
             {pad(CATEGORIES.length)}
           </p>
           <p className="mt-1 truncate text-xs text-muted">
-            Videoshoot · Editing · 9:16 · Photo · AI
+            Performance Ads · Videoshoot · Editing · AI · Photo
           </p>
         </div>
       </div>

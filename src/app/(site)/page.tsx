@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Hero } from "@/components/Hero";
 import { LocationJourney } from "@/components/LocationJourney";
+import { PerformanceAdsShowcase } from "@/components/PerformanceAdsShowcase";
 import { Portfolio } from "@/components/Portfolio";
 import { RealEstateWalkthrough } from "@/components/RealEstateWalkthrough";
 import { Reveal } from "@/components/Reveal";
@@ -38,6 +39,8 @@ export default async function HomePage() {
     <>
       <Hero projects={projects} />
 
+      <PerformanceAdsShowcase projects={projects} />
+
       <RealEstateWalkthrough />
 
       {!unavailable && featuredList.length > 0 && <FeaturedWork projects={featuredList} />}
@@ -46,11 +49,11 @@ export default async function HomePage() {
         <Reveal>
           <div className="mb-8 flex flex-col justify-between gap-4 border-b border-line pb-5 sm:mb-10 sm:pb-7 md:mb-14 md:flex-row md:items-end">
             <div>
-              <p className="mb-2 text-[9px] uppercase tracking-[0.18em] text-smoke sm:text-xs">03 / Selected Work</p>
+              <p className="mb-2 text-[9px] uppercase tracking-[0.18em] text-smoke sm:text-xs">04 / Selected Work</p>
               <h2 className="font-display text-2xl leading-none sm:text-4xl md:text-5xl lg:text-6xl">Project Archive</h2>
             </div>
             <p className="max-w-sm text-xs leading-relaxed text-smoke sm:text-right sm:text-sm">
-              Browse by category — video editing, vertical videos, still photography, posters & graphics, and AI productions.
+              Browse by category — performance ads, video editing, vertical videos, still photography, posters &amp; graphics, and AI productions.
             </p>
           </div>
         </Reveal>

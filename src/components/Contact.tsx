@@ -212,7 +212,7 @@ export function Contact() {
               data-contact-left
               className="mb-5 text-xs uppercase tracking-[0.2em] text-smoke"
             >
-              07 / LET&rsquo;S MAKE SOMETHING
+              08 / LET&rsquo;S MAKE SOMETHING
             </p>
 
             <h2

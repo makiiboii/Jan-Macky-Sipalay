@@ -6,6 +6,7 @@ import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const links = [
+  { label: "PERFORMANCE ADS", href: "/#performance-ads" },
   { label: "REAL ESTATE", href: "/#real-estate" },
   { label: "AI GENERATED", href: "/#ai-projects" },
   { label: "WORK", href: "/#work" },
@@ -71,10 +72,10 @@ export function Nav() {
             {site.shortName}
           </Link>
 
-          <ul className="hidden items-center gap-10 md:flex">
+          <ul className="hidden items-center gap-5 lg:gap-8 md:flex">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} onClick={(event) => navigate(link, event)} className="text-sm tracking-[0.18em] text-smoke transition-colors hover:text-bone">
+                <Link href={link.href} onClick={(event) => navigate(link, event)} className="whitespace-nowrap text-xs tracking-[0.16em] text-smoke transition-colors hover:text-bone lg:text-sm lg:tracking-[0.18em]">
                   {link.label}
                 </Link>
               </li>

@@ -153,7 +153,11 @@ export default async function ProjectPage({ params }: Props) {
               id="photos-heading"
               className="font-display text-3xl leading-none md:text-4xl"
             >
-              {normalizedCat === "POSTER_GRAPHICS" ? "Posters & Graphics" : "Photos"}
+              {normalizedCat === "POSTER_GRAPHICS"
+                ? "Posters & Graphics"
+                : normalizedCat === "PERFORMANCE_ADS"
+                  ? "Campaign Proof"
+                  : "Photos"}
             </h2>
             <span className="text-sm tabular-nums text-smoke">
               {String(galleryImages.length).padStart(2, "0")} · Click to view full screen

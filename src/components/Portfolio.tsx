@@ -72,8 +72,8 @@ export function Portfolio({
           (project) => normalizeCategory(project.category) === category,
         );
 
-        // Pin direct autoplay video ads to the front of AI Videos category
-        if (category === "AI_GENERATED") {
+        // Pin direct autoplay video ads to the front of Performance Ads & AI Videos categories
+        if (category === "PERFORMANCE_ADS" || category === "AI_GENERATED") {
           items = [...items].sort((a, b) => {
             const aIsPinned = Boolean(
               a.videoUrl && a.videoUrl.startsWith("/videos/maison-cosmetics/"),
@@ -195,6 +195,7 @@ export function Portfolio({
         <div className="py-20">
           <p className="text-smoke">
             No {CATEGORY_LABELS[filter as CategoryValue]} projects published yet.
+            {filter === "PERFORMANCE_ADS" && " You can add high-converting paid social & performance video ads anytime from the Admin Panel."}
             {filter === "PORTRAIT_VIDEOS" && " You can add 9:16 vertical videos anytime from the Admin Panel."}
             {filter === "POSTER_GRAPHICS" && " You can add posters and graphic designs anytime from the Admin Panel."}
           </p>
