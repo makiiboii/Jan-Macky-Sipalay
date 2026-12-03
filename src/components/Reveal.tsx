@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Lightweight native IntersectionObserver reveal (zero GSAP ScrollTrigger overhead).
+ * Uses GPU-only opacity + transform transitions and immediately disconnects once visible.
+ */
 export function Reveal({
   children,
   className,
@@ -15,35 +17,47 @@ export function Reveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(
-        ref.current,
-        { opacity: 0, y: 44 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.95,
-          delay: delay / 1000,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 88%",
-          },
-        },
-      );
-    });
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+      return;
+    }
 
-    mm.add("(prefers-reduced-motion: reduce)", () => {
-      gsap.set(ref.current, { opacity: 1, y: 0 });
-    });
-  });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div ref={ref} className={cn(className)}>
+    <div
+      ref={ref}
+      style={delay > 0 ? { transitionDelay: `${Math.min(delay, 240)}ms` } : undefined}
+      className={cn(
+        "reveal-io",
+        visible && "reveal-io--visible",
+        className,
+      )}
+    >
       {children}
     </div>
   );

@@ -123,7 +123,7 @@ export function FeaturedWork({ projects }: { projects: ProjectCardData[] }) {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 pointer-events-none" />
 
                         {/* Compact Watch / View Badge */}
-                        <span className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 border border-white/20 bg-black/80 px-1.5 py-0.5 text-[6.5px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm sm:bottom-1.5 sm:right-1.5 sm:gap-1 sm:px-2 sm:py-0.5 sm:text-[8px] sm:tracking-[0.14em]">
+                        <span className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 border border-white/20 bg-black/85 px-1.5 py-0.5 text-[6.5px] uppercase tracking-[0.1em] text-bone sm:bottom-1.5 sm:right-1.5 sm:gap-1 sm:px-2 sm:py-0.5 sm:text-[8px] sm:tracking-[0.14em] sm:backdrop-blur-sm">
                           {directVideo ? "Watch" : project.videoUrl ? "Watch" : "View"} &rarr;
                         </span>
                       </div>

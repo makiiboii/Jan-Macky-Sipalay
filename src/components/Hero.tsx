@@ -34,15 +34,28 @@ function toLightweightThumb(url: string): string {
 export function Hero({ projects = [] }: { projects?: ProjectCardData[] }) {
   const container = useRef<HTMLElement>(null);
   const [pageHidden, setPageHidden] = useState(false);
+  const [inView, setInView] = useState(true);
 
-  // Pause wall animations when browser tab is hidden to save GPU/CPU
+  // Pause wall animations when browser tab is hidden OR Hero is scrolled off-screen
   useEffect(() => {
     const onVisibilityChange = () => {
       setPageHidden(document.hidden);
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
+
+    const section = container.current;
+    let observer: IntersectionObserver | null = null;
+    if (section && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => setInView(entry.isIntersecting),
+        { rootMargin: "80px 0px" },
+      );
+      observer.observe(section);
+    }
+
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      observer?.disconnect();
     };
   }, []);
 
@@ -104,12 +117,12 @@ export function Hero({ projects = [] }: { projects?: ProjectCardData[] }) {
       "portrait",
     ];
 
-    // 12 tiles per half-stack ensures the column is tall enough to cover any portrait phone or desktop screen seamlessly
-    const minItemsPerCol = 12;
+    // 8 tiles per half-stack keeps DOM & image decoding light while still covering tall viewports seamlessly
+    const minItemsPerCol = 8;
 
     return COLUMN_CONFIGS.map((config, colIndex) => {
       const colTiles: WallTile[] = [];
-      const count = Math.max(minItemsPerCol, rawTiles.length);
+      const count = Math.min(Math.max(minItemsPerCol, rawTiles.length), 10);
       for (let i = 0; i < count; i++) {
         const sourceIndex = (colIndex * 3 + i * 2) % rawTiles.length;
         const base = rawTiles[sourceIndex];
@@ -156,7 +169,7 @@ export function Hero({ projects = [] }: { projects?: ProjectCardData[] }) {
       {columns.length > 0 && (
         <div
           aria-hidden="true"
-          data-paused={pageHidden ? "true" : "false"}
+          data-paused={pageHidden || !inView ? "true" : "false"}
           className="hero-wall pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
         >
           <div className="hero-wall__plane">
@@ -184,7 +197,7 @@ export function Hero({ projects = [] }: { projects?: ProjectCardData[] }) {
                   {/* Stack A + Stack B for seamless -50% GPU transform loop */}
                   {[0, 1].map((stackIndex) => (
                     <div key={stackIndex} className="hero-wall__stack">
-                      {column.tiles.map((tile) => (
+                      {column.tiles.map((tile, tileIdx) => (
                         <div
                           key={`${stackIndex}-${tile.id}`}
                           className={cn(
@@ -197,7 +210,7 @@ export function Hero({ projects = [] }: { projects?: ProjectCardData[] }) {
                           <img
                             src={tile.src}
                             alt=""
-                            loading="eager"
+                            loading={stackIndex === 0 && tileIdx < 4 ? "eager" : "lazy"}
                             decoding="async"
                             draggable={false}
                             className="h-full w-full object-cover"

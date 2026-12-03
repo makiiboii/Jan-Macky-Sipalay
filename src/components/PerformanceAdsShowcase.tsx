@@ -90,7 +90,7 @@ export function PerformanceAdsShowcase({
           <article className="relative overflow-hidden border border-white/12 bg-gradient-to-br from-white/[0.03] via-[#080808] to-[#050505] p-4 sm:p-6 md:p-8 lg:p-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-400/[0.04] blur-3xl"
+              className="pointer-events-none absolute -right-24 -top-24 hidden h-72 w-72 rounded-full bg-emerald-400/[0.04] blur-3xl sm:block"
             />
 
             <div className="relative grid items-center gap-6 md:gap-8 lg:grid-cols-12 lg:gap-12">
@@ -116,8 +116,8 @@ export function PerformanceAdsShowcase({
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 opacity-75" />
 
                   {/* Top-left Performance Pill */}
-                  <div className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1 border border-emerald-400/35 bg-black/80 px-1.5 py-0.5 text-[7.5px] font-medium uppercase tracking-[0.12em] text-emerald-300 backdrop-blur-sm sm:left-2.5 sm:top-2.5 sm:px-2 sm:py-1 sm:text-[9px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1 border border-emerald-400/35 bg-black/85 px-1.5 py-0.5 text-[7.5px] font-medium uppercase tracking-[0.12em] text-emerald-300 sm:left-2.5 sm:top-2.5 sm:px-2 sm:py-1 sm:text-[9px] sm:backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     <span>{FLAGSHIP_PERFORMANCE_AD.adSpend} Spend</span>
                   </div>
 
@@ -126,7 +126,7 @@ export function PerformanceAdsShowcase({
                     type="button"
                     onClick={() => setActiveModal("video")}
                     aria-label={`Watch ${FLAGSHIP_PERFORMANCE_AD.title} with sound`}
-                    className="absolute bottom-2 right-2 inline-flex items-center gap-1 border border-white/25 bg-black/85 px-2 py-1 text-[7.5px] uppercase tracking-[0.12em] text-bone backdrop-blur-sm transition-all duration-200 hover:border-bone hover:bg-bone hover:text-black sm:bottom-2.5 sm:right-2.5 sm:gap-1.5 sm:px-2.5 sm:text-[9px]"
+                    className="absolute bottom-2 right-2 inline-flex items-center gap-1 border border-white/25 bg-black/90 px-2 py-1 text-[7.5px] uppercase tracking-[0.12em] text-bone transition-colors duration-200 hover:border-bone hover:bg-bone hover:text-black sm:bottom-2.5 sm:right-2.5 sm:gap-1.5 sm:px-2.5 sm:text-[9px] sm:backdrop-blur-sm"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

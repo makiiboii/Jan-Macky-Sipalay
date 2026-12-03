@@ -465,19 +465,25 @@ function PhotographyCarousel({
     });
   }
 
-  // Smooth horizontal carousel animation when there are enough photos to scroll
+  // Smooth horizontal carousel animation on desktop only & only while visible in viewport
   useEffect(() => {
     const track = trackRef.current;
     if (!track || photoSlides.length < 2) return;
+    if (window.innerWidth < 768 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     let frame = 0;
     let previousTime = 0;
     let initialized = false;
+    let visible = false;
     let position = track.scrollLeft;
     let currentSign = direction === "left" ? 1 : -1;
     const speedPxPerSec = 32;
 
     const animate = (time: number) => {
+      frame = 0;
+      if (!visible || document.hidden) return;
       const maxScroll = track.scrollWidth - track.clientWidth;
 
       if (!initialized && maxScroll > 4) {
@@ -512,9 +518,31 @@ function PhotographyCarousel({
       frame = window.requestAnimationFrame(animate);
     };
 
-    frame = window.requestAnimationFrame(animate);
+    const syncRun = () => {
+      if (visible && !document.hidden) {
+        previousTime = 0;
+        if (!frame) frame = window.requestAnimationFrame(animate);
+      } else if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        syncRun();
+      },
+      { rootMargin: "80px 0px" },
+    );
+    observer.observe(track);
+    document.addEventListener("visibilitychange", syncRun);
+
     return () => {
+      visible = false;
       if (frame) window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncRun);
     };
   }, [photoSlides.length, lightboxState, direction, activeAlbumSlug]);
 
@@ -751,15 +779,21 @@ function Filmstrip({
   useEffect(() => {
     const scrollElement = track.current;
     if (!scrollElement || projects.length < 2) return;
+    if (window.innerWidth < 768 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     let frame = 0;
     let previousTime = 0;
     let initialized = false;
+    let visible = false;
     let position = scrollElement.scrollLeft;
     let currentSign = direction === "left" ? 1 : -1;
     const speedPxPerSec = 36;
 
     const animate = (time: number) => {
+      frame = 0;
+      if (!visible || document.hidden) return;
       const maxScroll = scrollElement.scrollWidth - scrollElement.clientWidth;
 
       if (!initialized && maxScroll > 4) {
@@ -794,9 +828,31 @@ function Filmstrip({
       frame = window.requestAnimationFrame(animate);
     };
 
-    frame = window.requestAnimationFrame(animate);
+    const syncRun = () => {
+      if (visible && !document.hidden) {
+        previousTime = 0;
+        if (!frame) frame = window.requestAnimationFrame(animate);
+      } else if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        syncRun();
+      },
+      { rootMargin: "80px 0px" },
+    );
+    observer.observe(scrollElement);
+    document.addEventListener("visibilitychange", syncRun);
+
     return () => {
+      visible = false;
       if (frame) window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncRun);
     };
   }, [projects.length, direction]);
 

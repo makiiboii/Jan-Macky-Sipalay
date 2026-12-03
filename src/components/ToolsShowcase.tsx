@@ -26,12 +26,20 @@ function ToolCarousel({
   const touchingRef = useRef(false);
   const manualPauseUntilRef = useRef(0);
 
-  function getCycleWidth() {
+  const cycleWidthRef = useRef(0);
+
+  function measureCycleWidth() {
     const group = primaryGroupRef.current;
     if (!group) return 0;
     const gap =
       Number.parseFloat(getComputedStyle(group).columnGap || getComputedStyle(group).gap) || 16;
-    return group.offsetWidth + gap;
+    const measured = group.offsetWidth + gap;
+    cycleWidthRef.current = measured;
+    return measured;
+  }
+
+  function getCycleWidth() {
+    return cycleWidthRef.current || measureCycleWidth();
   }
 
   function normalizeScroll(scrollElement: HTMLDivElement) {
@@ -97,18 +105,37 @@ function ToolCarousel({
 
   useEffect(() => {
     const scrollElement = viewportRef.current;
-    if (!scrollElement) return;
+    const group = primaryGroupRef.current;
+    if (!scrollElement || !group) return;
+
+    measureCycleWidth();
+    const resizeObserver = new ResizeObserver(() => {
+      measureCycleWidth();
+    });
+    resizeObserver.observe(group);
+
+    // On mobile / reduced motion, let users swipe natively without a JS rAF scroll loop
+    if (window.innerWidth < 768 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const initialCycle = getCycleWidth();
+      if (initialCycle > 0) scrollElement.scrollLeft = initialCycle;
+      return () => {
+        resizeObserver.disconnect();
+      };
+    }
 
     let frame = 0;
     let previousTime = 0;
     let initialized = false;
+    let visible = false;
     let position = 0;
 
     const speedPxPerSec = 42;
     const sign = direction === "left" ? 1 : -1;
 
     const animate = (time: number) => {
-      const cycle = getCycleWidth();
+      frame = 0;
+      if (!visible || document.hidden) return;
+      const cycle = cycleWidthRef.current;
 
       if (!initialized && cycle > 0) {
         // Start in the middle cycle so both left and right motion can wrap seamlessly
@@ -142,9 +169,32 @@ function ToolCarousel({
       frame = window.requestAnimationFrame(animate);
     };
 
-    frame = window.requestAnimationFrame(animate);
+    const syncRun = () => {
+      if (visible && !document.hidden) {
+        previousTime = 0;
+        if (!frame) frame = window.requestAnimationFrame(animate);
+      } else if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        syncRun();
+      },
+      { rootMargin: "80px 0px" },
+    );
+    observer.observe(scrollElement);
+    document.addEventListener("visibilitychange", syncRun);
+
     return () => {
+      visible = false;
       if (frame) window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", syncRun);
     };
   }, [direction]);
 

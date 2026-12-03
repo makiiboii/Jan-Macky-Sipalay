@@ -111,8 +111,9 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
     fill.position.set(4, -2, -3);
     scene.add(fill);
 
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const earth = new THREE.Group();
-    const earthGeometry = new THREE.SphereGeometry(1, 64, 48);
+    const earthGeometry = new THREE.SphereGeometry(1, isMobile ? 32 : 64, isMobile ? 24 : 48);
     const earthMaterial = new THREE.MeshStandardMaterial({
       color: 0x030405,
       roughness: 0.94,
@@ -186,7 +187,7 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
         }
       `,
     });
-    const atmosphereGeometry = new THREE.SphereGeometry(1.024, 48, 36);
+    const atmosphereGeometry = new THREE.SphereGeometry(1.024, isMobile ? 28 : 48, isMobile ? 20 : 36);
     earth.add(new THREE.Mesh(atmosphereGeometry, atmosphere));
 
     const orbitGeometries: THREE.BufferGeometry[] = [];
@@ -266,6 +267,26 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
     let previousTime = 0;
     let idleRotation = 0;
     const idleQuaternion = new THREE.Quaternion();
+    const yAxis = new THREE.Vector3(0, 1, 0);
+    const markerPosition = new THREE.Vector3();
+    const projected = new THREE.Vector3();
+    let cachedCanvasWidth = 0;
+    let cachedCanvasHeight = 0;
+    let cachedAnchorX = 0;
+    let cachedAnchorY = 0;
+
+    const updateCachedBounds = () => {
+      const canvasBounds = canvas.getBoundingClientRect();
+      cachedCanvasWidth = canvasBounds.width;
+      cachedCanvasHeight = canvasBounds.height;
+      const anchor = locationAnchor.current;
+      if (anchor) {
+        const anchorBounds = anchor.getBoundingClientRect();
+        cachedAnchorX = anchorBounds.left + anchorBounds.width / 2 - canvasBounds.left;
+        cachedAnchorY = anchorBounds.top + anchorBounds.height / 2 - canvasBounds.top;
+      }
+    };
+
     const resize = () => {
       const width = container.clientWidth;
       const height = container.clientHeight;
@@ -273,6 +294,7 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      updateCachedBounds();
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
@@ -280,7 +302,12 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
 
     const render = (time: number) => {
       frame = 0;
-      if (!visible || disposed) return;
+      if (!visible || disposed || document.hidden) return;
+      // Throttle mobile WebGL to ~30fps to save mobile GPU/battery while keeping scroll smooth
+      if (isMobile && previousTime && time - previousTime < 30) {
+        if (!reducedMotion) frame = requestAnimationFrame(render);
+        return;
+      }
       const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
       previousTime = time;
 
@@ -291,7 +318,7 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
       const pose = sceneAt(amount);
       const approachRotation = 1 - smooth(Math.min(1, amount / 0.16));
       const settleRotation = smooth(Math.max(0, Math.min(1, (amount - 0.92) / 0.08))) * 0.035;
-      idleQuaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), idleRotation * (approachRotation + settleRotation));
+      idleQuaternion.setFromAxisAngle(yAxis, idleRotation * (approachRotation + settleRotation));
       earth.quaternion.copy(pose.orientation).multiply(idleQuaternion);
       camera.position.set(0, 0, pose.distance);
       camera.lookAt(0, 0, 0);
@@ -299,19 +326,17 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
 
       const line = locationLine.current;
       const anchor = locationAnchor.current;
-      if (line && anchor) {
-        const markerPosition = marker.getWorldPosition(new THREE.Vector3());
-        const projected = markerPosition.clone().project(camera);
-        const canvasBounds = canvas.getBoundingClientRect();
+      if (line && anchor && cachedCanvasWidth > 0) {
+        marker.getWorldPosition(markerPosition);
+        projected.copy(markerPosition).project(camera);
         const facingCamera = markerPosition.z > 0.05;
         const onScreen = projected.z >= -1 && projected.z <= 1;
 
         if (amount >= 2 / 3 && marker.visible && facingCamera && onScreen) {
-          const anchorBounds = anchor.getBoundingClientRect();
-          line.setAttribute("x1", String((projected.x * 0.5 + 0.5) * canvasBounds.width));
-          line.setAttribute("y1", String((-projected.y * 0.5 + 0.5) * canvasBounds.height));
-          line.setAttribute("x2", String(anchorBounds.left + anchorBounds.width / 2 - canvasBounds.left));
-          line.setAttribute("y2", String(anchorBounds.top + anchorBounds.height / 2 - canvasBounds.top));
+          line.setAttribute("x1", String((projected.x * 0.5 + 0.5) * cachedCanvasWidth));
+          line.setAttribute("y1", String((-projected.y * 0.5 + 0.5) * cachedCanvasHeight));
+          line.setAttribute("x2", String(cachedAnchorX));
+          line.setAttribute("y2", String(cachedAnchorY));
           line.style.visibility = "visible";
         } else {
           line.style.visibility = "hidden";
@@ -330,19 +355,26 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
       if (!reducedMotion) frame = requestAnimationFrame(render);
     };
 
+    const syncRender = () => {
+      if (visible && !document.hidden && !disposed) {
+        previousTime = 0;
+        updateCachedBounds();
+        if (!frame) frame = requestAnimationFrame(render);
+      } else if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        previousTime = 0;
-        if (visible && !frame) frame = requestAnimationFrame(render);
-        if (!visible && frame) {
-          cancelAnimationFrame(frame);
-          frame = 0;
-        }
+        syncRender();
       },
       { rootMargin: "120px" },
     );
     visibilityObserver.observe(container);
+    document.addEventListener("visibilitychange", syncRender);
 
     return () => {
       disposed = true;
@@ -350,6 +382,7 @@ export default function EarthCanvas({ progress, onUnavailable, locationLine, loc
       if (frame) cancelAnimationFrame(frame);
       visibilityObserver.disconnect();
       resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", syncRender);
       earthGeometry.dispose();
       earthMaterial.dispose();
       landPoints.geometry.dispose();
@@ -412,7 +445,9 @@ function createLandPointGeometry(image: HTMLImageElement) {
   const positions: number[] = [];
   const sizes: number[] = [];
   const brightness: number[] = [];
-  const count = window.matchMedia("(max-width: 767px)").matches ? 70_000 : 140_000;
+  const mobile = window.matchMedia("(max-width: 767px)").matches;
+  const count = mobile ? 18_000 : 120_000;
+  const pointScale = mobile ? 1.25 : 1;
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
   for (let index = 0; index < count; index += 1) {
@@ -435,7 +470,7 @@ function createLandPointGeometry(image: HTMLImageElement) {
     const variation = Math.sin(index * 127.1) * 43758.5453;
     const random = variation - Math.floor(variation);
     positions.push(x * 1.003, y * 1.003, z * 1.003);
-    sizes.push(0.72 + random * 0.48);
+    sizes.push((0.72 + random * 0.48) * pointScale);
     brightness.push(0.58 + random * 0.36 + Math.min(0.08, (red + green + blue) / 38));
   }
 

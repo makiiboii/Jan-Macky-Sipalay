@@ -145,14 +145,15 @@ export function RealEstateWalkthrough({
                     <SmartAutoplayVideo
                       src={item.videoUrl}
                       poster={item.thumbnailUrl}
+                      autoPlayOnMobile={false}
                       className="h-full w-full object-cover"
                     />
 
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />
 
-                    {/* Autoplay status badge (hidden on tiny screens to keep frame clean) */}
-                    <div className="pointer-events-none absolute bottom-1.5 left-1.5 hidden items-center gap-1 border border-white/15 bg-black/75 px-1.5 py-0.5 text-[7px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm sm:inline-flex">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    {/* Autoplay status badge (desktop only) */}
+                    <div className="pointer-events-none absolute bottom-1.5 left-1.5 hidden items-center gap-1 border border-white/15 bg-black/80 px-1.5 py-0.5 text-[7px] uppercase tracking-[0.1em] text-bone sm:inline-flex">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       <span>Autoplay</span>
                     </div>
 
@@ -161,7 +162,7 @@ export function RealEstateWalkthrough({
                       type="button"
                       onClick={() => setActiveModalVideo(item)}
                       aria-label={`Watch ${item.title} with audio and full controls`}
-                      className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 border border-white/20 bg-black/80 px-1.5 py-0.5 text-[6.5px] uppercase tracking-[0.1em] text-bone backdrop-blur-sm transition-all duration-200 hover:border-bone hover:bg-bone hover:text-black sm:px-2 sm:text-[7.5px]"
+                      className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 border border-white/20 bg-black/85 px-1.5 py-0.5 text-[6.5px] uppercase tracking-[0.1em] text-bone transition-colors duration-200 hover:border-bone hover:bg-bone hover:text-black sm:px-2 sm:text-[7.5px]"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +172,7 @@ export function RealEstateWalkthrough({
                       >
                         <path d="M8 5v14l11-7z" />
                       </svg>
-                      <span>Sound</span>
+                      <span>Play</span>
                     </button>
                   </div>
 

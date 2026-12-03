@@ -231,6 +231,11 @@ body {
     height: clamp(22rem, 54svh, 29rem);
     max-height: none;
     transform-origin: center bottom;
+    will-change: auto;
+  }
+
+  .about-cinematic__portrait-glow {
+    display: none;
   }
 
   .about-cinematic__backdrop-text {
@@ -238,6 +243,7 @@ body {
     line-height: 0.84;
     padding-bottom: 4%;
     transform: none !important;
+    will-change: auto;
   }
 
   .about-cinematic__portrait img {
@@ -788,9 +794,9 @@ body {
   gap: 0.65rem;
   transform: rotate(-5deg) scale(1.14);
   transform-origin: center center;
-  filter: blur(2.2px) saturate(0.82) brightness(0.68) contrast(1.06);
-  opacity: 0.92;
-  will-change: transform;
+  /* Mobile: skip expensive live CSS blur filter on animated wall — use crisp low opacity */
+  opacity: 0.44;
+  contain: layout style paint;
 }
 
 @media (min-width: 768px) {
@@ -847,9 +853,14 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background-color: #080808;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 768px) {
+  .hero-wall__tile {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  }
 }
 
 .hero-wall__overlay {
@@ -1005,9 +1016,23 @@ html.cursor-none input[type="radio"] {
   position: relative;
 }
 
+/* Lightweight IntersectionObserver reveal */
+.reveal-io {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-io--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal-io {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 }

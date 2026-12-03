@@ -69,14 +69,14 @@ export function ProjectCard({
           <div className={cn("relative overflow-hidden border border-line/70 bg-black", aspectClass)}>
             {isPortraitProject && !isPortraitFrame ? (
               <div className="relative flex h-full w-full items-center justify-center bg-[#070707]">
-                {/* Subtle static blurred poster backdrop (lightweight image, no duplicate video decoding) */}
+                {/* Subtle static blurred poster backdrop (desktop only — avoids expensive mobile GPU blur) */}
                 {project.thumbnailUrl && (
                   <Cover
                     src={project.thumbnailUrl}
                     alt=""
                     sizes="120px"
                     aria-hidden="true"
-                    className="object-cover blur-xl opacity-30 scale-125 brightness-50 pointer-events-none"
+                    className="hidden sm:block object-cover blur-xl opacity-30 scale-125 brightness-50 pointer-events-none"
                   />
                 )}
                 <div className="absolute inset-0 bg-black/40 pointer-events-none" />
@@ -87,6 +87,7 @@ export function ProjectCard({
                     <SmartAutoplayVideo
                       src={directVideo}
                       poster={project.thumbnailUrl ? resolveImageUrl(project.thumbnailUrl, 700) : undefined}
+                      autoPlayOnMobile={!project.thumbnailUrl}
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -104,6 +105,7 @@ export function ProjectCard({
               <SmartAutoplayVideo
                 src={directVideo}
                 poster={project.thumbnailUrl ? resolveImageUrl(project.thumbnailUrl, 700) : undefined}
+                autoPlayOnMobile={!project.thumbnailUrl}
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -124,34 +126,34 @@ export function ProjectCard({
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90 pointer-events-none" />
 
-            <span className="absolute left-2 top-2 max-w-[70%] truncate border border-white/15 bg-black/75 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.14em] text-bone backdrop-blur-sm sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">
+            <span className="absolute left-2 top-2 max-w-[70%] truncate border border-white/15 bg-black/80 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.14em] text-bone sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">
               {categoryLabel(project.category)}
             </span>
 
             {isPortraitProject && (
-              <span className="absolute right-2 top-2 border border-white/15 bg-black/75 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.12em] text-smoke backdrop-blur-sm sm:right-3 sm:top-3 sm:px-2 sm:text-[10px]">
+              <span className="absolute right-2 top-2 border border-white/15 bg-black/80 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.12em] text-smoke sm:right-3 sm:top-3 sm:px-2 sm:text-[10px]">
                 9:16
               </span>
             )}
 
             {album ? (
               <>
-                <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 bg-black/75 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-bone backdrop-blur-sm sm:bottom-3 sm:left-3 sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-[11px]">
+                <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 bg-black/80 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-bone sm:bottom-3 sm:left-3 sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-[11px]">
                   <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" className="h-3 w-3 sm:h-3.5 sm:w-3.5">
                     <rect x="1.5" y="4.5" width="10" height="10" />
                     <path d="M4.5 1.5h10v10" />
                   </svg>
                   {photos} {photos === 1 ? "photo" : "photos"}
                 </span>
-                <span className="absolute bottom-2 right-2 border border-white/20 bg-black/75 px-1.5 py-0.5 text-[8px] font-medium uppercase tracking-[0.14em] text-bone opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
+                <span className="absolute bottom-2 right-2 border border-white/20 bg-black/80 px-1.5 py-0.5 text-[8px] font-medium uppercase tracking-[0.14em] text-bone opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
                   {onOpenAlbum ? "View Photos" : "Open Album"}
                 </span>
               </>
             ) : (
-              <span className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 border border-white/20 bg-black/75 px-2 py-0.5 text-[8px] uppercase tracking-[0.14em] text-bone opacity-85 transition-all duration-300 group-hover:border-bone group-hover:bg-bone group-hover:text-black sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
+              <span className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 border border-white/20 bg-black/80 px-2 py-0.5 text-[8px] uppercase tracking-[0.14em] text-bone opacity-85 transition-colors duration-300 group-hover:border-bone group-hover:bg-bone group-hover:text-black sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
                 {directVideo ? (
                   <>
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Watch &rarr;
                   </>
                 ) : (

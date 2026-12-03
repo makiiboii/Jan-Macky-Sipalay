@@ -152,9 +152,9 @@ export function Contact() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top 78%",
-          end: "bottom 20%",
-          toggleActions: "play none none reverse",
+          start: "top 82%",
+          once: isMobile,
+          toggleActions: isMobile ? "play none none none" : "play none none reverse",
         },
       });
 

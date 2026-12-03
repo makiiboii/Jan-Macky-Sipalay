@@ -87,51 +87,29 @@ export function About() {
       });
 
       mm.add("(max-width: 1023px)", () => {
-        gsap.set([eyebrow.current, heading.current, copy.current], {
-          autoAlpha: 0,
-          y: 20,
-        });
-
-        // Mobile: keep backdrop text visible and completely static (NO scale up animation)
+        // Mobile: crisp one-shot reveal instead of continuous scroll-scrubbing for silky 60fps scroll
         gsap.set(backdropText.current, {
           autoAlpha: 0.85,
           scale: 1,
           clearProps: "scale,transform",
         });
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section.current,
-            start: "top 85%",
-            end: "center 55%",
-            scrub: 0.4,
-            invalidateOnRefresh: true,
+        gsap.fromTo(
+          [portrait.current, eyebrow.current, heading.current, copy.current],
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            stagger: 0.08,
+            duration: 0.55,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section.current,
+              start: "top 86%",
+              once: true,
+            },
           },
-        });
-
-        timeline
-          .fromTo(
-            portrait.current,
-            { autoAlpha: 0.6, y: 16 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.45,
-              ease: "power2.out",
-            },
-            0,
-          )
-          .to(
-            [eyebrow.current, heading.current, copy.current],
-            {
-              autoAlpha: 1,
-              y: 0,
-              stagger: 0.1,
-              duration: 0.45,
-              ease: "power2.out",
-            },
-            0.12,
-          );
+        );
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
@@ -181,9 +159,9 @@ export function About() {
                   src={site.profileImage}
                   alt={`Portrait of ${site.name} holding a camera`}
                   fill
-                  priority
+                  loading="lazy"
                   sizes="(min-width: 1024px) 48vw, (min-width: 768px) 52vw, 88vw"
-                  className="object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
+                  className="object-contain object-bottom md:drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
                 />
               </div>
             </div>
